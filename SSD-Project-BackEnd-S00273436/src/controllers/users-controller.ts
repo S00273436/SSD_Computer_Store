@@ -117,6 +117,7 @@ export const updateUser = async (req: Request, res: Response) => {
     const updatedUser = parsed.data;
 
     const result = await usersService.updateUser(userId, updatedUser);
+    if ('duplicateEmail' in result) return res.status(409).json({ message: 'Email already in use' });
     if(result.acknowledged == true && result.modifiedCount > 0) {
         return res.status(204).send();
     }

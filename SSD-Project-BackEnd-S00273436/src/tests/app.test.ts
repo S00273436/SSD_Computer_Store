@@ -1,3 +1,6 @@
+import { encryptField, readField, emailLookup } from '../config/pii';
+import { client } from '../db-context/database-context';
+import { migratePii } from '../services/migrate-pii';
 import { randomBytes } from 'node:crypto';
 import { ObjectId } from 'mongodb';
 import { sign } from 'jsonwebtoken';
@@ -28,6 +31,32 @@ describe('Irish Computer Land API', () => {
         await closeDatabaseConnection();
     });
 
+    it('authenticates field contents and binds them to the account and field', () => {
+        const id = new ObjectId();
+        const first = encryptField(id, 'name', 'Test Name');
+        const second = encryptField(id, 'name', 'Test Name');
+        expect(first.iv).not.toEqual(second.iv);
+        expect(readField(id, 'name', first)).toBe('Test Name');
+        expect(() => readField(id, 'email', first)).toThrow();
+        expect(() => readField(new ObjectId(), 'name', first)).toThrow();
+        expect(() => readField(id, 'name', { ...first, data: '' })).toThrow();
+    });
+
+    it('migrates a legacy account once and preserves its display values', async () => {
+        const fixture = usersCollection.dbName;
+        const collection = client.db(fixture).collection('pii_fixture_' + new ObjectId());
+        try {
+            const { insertedId } = await collection.insertOne({ email: 'legacy@example.test', name: 'Legacy Tester' });
+            expect(await migratePii(collection)).toEqual({ migrated: 1, conflicts: 0 });
+            expect(await migratePii(collection)).toEqual({ migrated: 0, conflicts: 0 });
+            const raw = await collection.findOne({ _id: insertedId });
+            expect(readField(insertedId, 'name', raw!.name)).toBe('Legacy Tester');
+            expect(raw!.emailLookup).toBe(emailLookup('legacy@example.test'));
+        } finally {
+            await collection.drop();
+        }
+    });
+
     describe('Users', () => {
         it('creates a user', async () => {
             const payload = {
@@ -52,6 +81,12 @@ describe('Irish Computer Land API', () => {
 
             expect(response.body.role).toBe('user');
             createdUserId = response.body.id_of_new_user;
+            const raw = await usersCollection.findOne({ _id: new ObjectId(createdUserId) });
+            expect(raw?.name.v).toBe(1);
+            expect(raw?.email.v).toBe(1);
+            expect(raw?.emailLookup).toBe(emailLookup(payload.email));
+            expect(JSON.stringify(raw)).not.toContain(payload.email);
+            expect(JSON.stringify(raw)).not.toContain(payload.name);
             const login = await request(app).post('/api/auth')
                 .send({ email: payload.email, password: payload.password }).expect(201);
             ownerAuthorization = 'Bearer ' + login.body.accessToken;

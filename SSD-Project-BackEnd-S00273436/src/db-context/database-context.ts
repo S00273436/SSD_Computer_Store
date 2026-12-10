@@ -5,7 +5,7 @@ dotenv.config();
 
 const connectionString = process.env.DB_CONN_STRING || "";
 const dbName: string = process.env.DB_NAME || "irish-computer-land";
-const client: MongoClient = new MongoClient(connectionString);
+export const client: MongoClient = new MongoClient(connectionString);
 
 if(connectionString === "") console.warn("Warning: DB_CONN_STRING is not set in environment variables.");
 
@@ -17,13 +17,15 @@ export async function connectToDatabase() : Promise<void> {
     try{
         await client.connect();
         db = client.db(dbName);
-        usersCollection = db.collection("users");
+        const users = db.collection("users");
+        await users.createIndex({ emailLookup: 1 }, { unique: true, partialFilterExpression: { emailLookup: { $type: 'string' } } });
+        usersCollection = users;
         computersCollection = db.collection("computers");
 
         console.log(`Connected to database: ${dbName}`);
     } 
     catch (error) {
-        console.error("Error connecting to database:", error);
+        throw error;
     }
 }
 

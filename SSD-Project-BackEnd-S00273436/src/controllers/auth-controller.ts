@@ -1,3 +1,5 @@
+import { emailFilter } from '../services/users-service';
+import { readField } from '../config/pii';
 import { jwtSigningKey } from '../config/jwt';
 import { Request, Response } from 'express';
 import { usersCollection } from '../db-context/database-context';
@@ -66,7 +68,7 @@ export const handleLogin = async (req: Request, res: Response) => {
         return res.status(400).json({ message: "Email and password are required" });
     }
 
-    const user = await usersCollection.findOne<WithId<User>>({ email: email.toLowerCase() });
+    const user = await usersCollection.findOne(emailFilter(email));
 
     if (user && user.passwordHash) {
         if (user.suspended) {
@@ -79,11 +81,14 @@ export const handleLogin = async (req: Request, res: Response) => {
 
         if (isPasswordValid) {
             await usersCollection.updateOne(
-                { email: user.email },
+                { _id: user._id },
                 { $set: { lastLoginAt: new Date() } }
             );
 
-            return res.status(201).json({ accessToken: createAccessToken(user) });
+            return res.status(201).json({ accessToken: createAccessToken({
+                _id: user._id, email: readField(user._id, 'email', user.email),
+                name: readField(user._id, 'name', user.name), role: user.role
+            }) });
         }
         else {
             return res.status(401).json({
