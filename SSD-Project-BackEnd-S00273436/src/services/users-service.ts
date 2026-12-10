@@ -1,15 +1,17 @@
 import { ObjectId } from "mongodb";
 import { usersCollection } from "../db-context/database-context";
-import { User } from "../models/user";
-import { UserSchema } from "../bussines-rules/user-schema";
-import { ZodError } from "zod";
+
+import { UserSchema, adminUpdate } from "../bussines-rules/user-schema";
+import { z, ZodError } from "zod";
 import { hash } from "argon2";
 
+const profileFields = { _id: 1, name: 1, email: 1, role: 1, suspended: 1, createdAt: 1, lastLoginAt: 1 };
+
 export async function getUsers() {
-    return usersCollection.find({}).project({ password: 0, passwordHash: 0 }).toArray();
+    return usersCollection.find({}).project(profileFields).toArray();
 }
 
-export async function createUser(user: User) {
+export async function createUser(user: unknown) {
     try {
         const validatedUser = await UserSchema.parseAsync(user);
         const existingUser = await usersCollection.findOne({ email: validatedUser.email });
@@ -22,11 +24,13 @@ export async function createUser(user: User) {
         const { password, ...userWithoutPassword } = validatedUser;
         const userToInsert = {
             ...userWithoutPassword,
+            role: "user",
+            createdAt: new Date(),
             passwordHash: await hash(password)
         };
 
         const result = await usersCollection.insertOne(userToInsert);
-        return result;
+        return { ...result, profile: { ...userWithoutPassword, role: userToInsert.role, createdAt: userToInsert.createdAt } };
     }
     catch (error) {
         if(error instanceof ZodError) { 
@@ -49,7 +53,7 @@ export async function getUserById(id: string) {
     }
 
     try {
-        const user = await usersCollection.findOne({ _id: new ObjectId(id) }, { projection: { password: 0, passwordHash: 0 } });
+        const user = await usersCollection.findOne({ _id: new ObjectId(id) }, { projection: profileFields });
         return user;
     }
     catch (error) {
@@ -58,7 +62,7 @@ export async function getUserById(id: string) {
     }
 }
 
-export async function updateUser(id: string, user: User) {
+export async function updateUser(id: string, user: z.infer<typeof adminUpdate>) {
     if (!ObjectId.isValid(id)) {
         return { acknowledged: false, modifiedCount: 0 };
     }
@@ -67,7 +71,7 @@ export async function updateUser(id: string, user: User) {
         const { password, ...userWithoutPassword } = user;
         const updatePayload = {
             ...userWithoutPassword
-        } as Partial<User>;
+        } as Partial<typeof user> & { passwordHash?: string };
 
         if(password) {
             updatePayload.passwordHash = await hash(password);

@@ -1,29 +1,21 @@
+import { jwtSigningKey } from '../config/jwt';
 import { Request, Response } from 'express';
 import { usersCollection } from '../db-context/database-context';
-import { User } from '../models/user'
+import { WithId } from 'mongodb';
+import { User } from '../models/user';
 import * as argon2 from 'argon2';
 import { sign as jwtSign } from 'jsonwebtoken'
 import { Computer } from '../models/computer';
 import Stripe from 'stripe';
 
 
-const createAccessToken = (user: User | null): string => {
-
-    const secret = process.env.JWTSECRET || "not very secret";
-
-    const expiresTime = '2 mins';
-
-    console.log(expiresTime);
-    const payload: Object =
-    {
-        email: user?.email,
-        name: user?.name,
-        role: user?.role
-    }
-    const token = jwtSign(payload, secret, { expiresIn: expiresTime });
-
-    return token;
-}
+const createAccessToken = (user: WithId<Pick<User, 'email' | 'name' | 'role'>>): string => {
+    return jwtSign(
+        { sub: user._id.toHexString(), email: user.email, name: user.name, role: user.role },
+        jwtSigningKey(),
+        { algorithm: 'HS256', expiresIn: '2m' }
+    );
+};
 
 /**
  * @swagger
@@ -74,7 +66,7 @@ export const handleLogin = async (req: Request, res: Response) => {
         return res.status(400).json({ message: "Email and password are required" });
     }
 
-    const user = await usersCollection.findOne({ email: email.toLowerCase() }) as unknown as User;
+    const user = await usersCollection.findOne<WithId<User>>({ email: email.toLowerCase() });
 
     if (user && user.passwordHash) {
         if (user.suspended) {

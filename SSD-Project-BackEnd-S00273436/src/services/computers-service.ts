@@ -10,8 +10,7 @@ export async function getAllComputers() {
 }
 
 export async function getFeaturedComputers() { 
-    const computers = (await computersCollection.find({}).toArray()).slice(0, 3) || [];
-    return computers;
+    return computersCollection.find({}).limit(3).toArray();
 }
 
 export async function getComputerById(id: string) {

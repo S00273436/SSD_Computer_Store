@@ -1,4 +1,4 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { environment } from '../../../environments/environment';
 import { Observable, Subject, catchError, shareReplay, startWith, switchMap, tap, throwError } from 'rxjs';
@@ -12,7 +12,6 @@ export class UserService {
     private readonly http = inject(HttpClient);
     private readonly refreshUsersTrigger$ = new Subject<void>();
     private readonly baseUrl: string = environment.apiUrl + 'users';
-    private readonly changeRoleApiUrl: string = environment.changeUserRoleApiUrl;
 
     readonly users$: Observable<UserInterface[]> = this.refreshUsersTrigger$.pipe(
         startWith(void 0),
@@ -42,23 +41,6 @@ export class UserService {
 
     deleteUser(id: string): Observable<void> {
         return this.http.delete<void>(`${this.baseUrl}/${id}`).pipe(
-            tap(() => this.refreshUsers()),
-            catchError((error) => throwError(() => error))
-        );
-    }
-
-    changeUserRole(email: string, role: string): Observable<{ message: string; email: string; role: string }> {
-        const jwt = localStorage.getItem('accessToken') || '';
-        const headers = new HttpHeaders({
-            Authorization: `Bearer ${jwt}`,
-            'Content-Type': 'application/json'
-        });
-
-        return this.http.put<{ message: string; email: string; role: string }>(
-            this.changeRoleApiUrl,
-            { email, role: role.toLowerCase() },
-            { headers }
-        ).pipe(
             tap(() => this.refreshUsers()),
             catchError((error) => throwError(() => error))
         );

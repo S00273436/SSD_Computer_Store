@@ -6,7 +6,7 @@
  */
 
 import { Request, Response } from 'express';
-import { role, User } from '../models/user';
+import { adminUpdate, profileUpdate } from '../bussines-rules/user-schema';
 import * as usersService from '../services/users-service';
 
 /**
@@ -71,12 +71,7 @@ export const getUserById = async (req: Request, res: Response) => {
  *         description: Validation error
  */
 export const createUser = async (req: Request, res: Response) => { 
-    const newUser = req.body as User;
-    newUser.email = newUser.email.toLowerCase();
-    newUser.createdAt = new Date();
-    newUser.role = role.user;
-    
-    const result = await usersService.createUser(newUser);
+    const result = await usersService.createUser(req.body);
 
     if('errors' in result) {
         return res.status(400).json({ errors: result.errors });
@@ -86,8 +81,7 @@ export const createUser = async (req: Request, res: Response) => {
         return res.status(500).json({ message: "Failed to create user" });
     }
 
-    const { password: _, ...safeUserResponse } = newUser;
-    res.status(201).json({ id_of_new_user: result.insertedId, ...safeUserResponse });
+    res.status(201).json({ id_of_new_user: result.insertedId, ...result.profile });
 }
 
 /**
@@ -115,7 +109,12 @@ export const createUser = async (req: Request, res: Response) => {
  */
 export const updateUser = async (req: Request, res: Response) => { 
     const userId = req.params.id as string;
-    const updatedUser = req.body as User;
+    const schema = res.locals.actor.role === 'admin' ? adminUpdate : profileUpdate;
+    const parsed = schema.safeParse(req.body);
+    if (!parsed.success) {
+        return res.status(400).json({ message: 'Invalid profile update' });
+    }
+    const updatedUser = parsed.data;
 
     const result = await usersService.updateUser(userId, updatedUser);
     if(result.acknowledged == true && result.modifiedCount > 0) {

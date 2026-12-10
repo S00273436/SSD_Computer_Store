@@ -30,14 +30,14 @@
 
 import express, {Router} from 'express';
 import { getUsers, getUserById, createUser, deleteUser, updateUser } from '../controllers/users-controller';
-import { validJWTProvided, isAdmin } from '../middleware/auth-middleware';
+import { validJWTProvided, isAdmin, ownerOrAdmin } from '../middleware/auth-middleware';
 
 const router: Router = express.Router();
 
-router.get('/', getUsers);
-router.get('/:id', getUserById);
+router.get('/', validJWTProvided, isAdmin, getUsers);
+router.get('/:id', validJWTProvided, ownerOrAdmin, getUserById);
 router.post('/', createUser);
-router.put('/:id', updateUser);
+router.put('/:id', validJWTProvided, ownerOrAdmin, updateUser);
 router.delete('/:id', validJWTProvided , isAdmin, deleteUser);
 
 export default router;

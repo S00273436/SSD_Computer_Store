@@ -180,9 +180,9 @@ export class AdminPanel {
             return;
         }
 
-        const email = this.selectedUser.email?.trim().toLowerCase();
-        if (!email) {
-            this.snackBar.open('User email is missing, cannot change role.', 'Close', { duration: 3000 });
+        const id = this.getUserId(this.selectedUser);
+        if (!id) {
+            this.snackBar.open('User ID is missing, cannot change role.', 'Close', { duration: 3000 });
             return;
         }
 
@@ -192,7 +192,7 @@ export class AdminPanel {
         }
 
         this.changingRole = true;
-        this.userService.changeUserRole(email, role).subscribe({
+        this.userService.updateUser(id, { role }).subscribe({
             next: () => {
                 this.changingRole = false;
                 this.snackBar.open('Role updated successfully.', 'Close', { duration: 2500 });
