@@ -1,0 +1,105 @@
+<div class="create-container">
+    <mat-card>
+        <mat-card-header>
+            <mat-card-title>Create New Computer</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+            <form [formGroup]="computerForm" (ngSubmit)="onSubmit()">
+
+                <!-- Basic Info -->
+                <h3>Basic Information</h3>
+                <div class="form-row">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Name</mat-label>
+                        <input matInput formControlName="name" placeholder="e.g. Gaming Beast X">
+                        <mat-error *ngIf="computerForm.get('name')?.hasError('required')">Name is required</mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Category</mat-label>
+                        <mat-select formControlName="category">
+                            @for (cat of categories; track cat) {
+                            <mat-option [value]="cat">{{cat}}</mat-option>
+                            }
+                        </mat-select>
+                        <mat-error *ngIf="computerForm.get('category')?.hasError('required')">Category is
+                            required</mat-error>
+                    </mat-form-field>
+                </div>
+
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Description</mat-label>
+                    <textarea matInput formControlName="description" rows="3"></textarea>
+                    <mat-error *ngIf="computerForm.get('description')?.hasError('required')">Description is
+                        required</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Image URL</mat-label>
+                    <input matInput formControlName="imageUrl" placeholder="https://example.com/image.jpg">
+                    <mat-error *ngIf="computerForm.get('imageUrl')?.hasError('required')">Image URL is
+                        required</mat-error>
+                </mat-form-field>
+
+                <!-- Pricing & Stock -->
+                <div class="form-row">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Price (€)</mat-label>
+                        <input matInput type="number" formControlName="price">
+                        <mat-error *ngIf="computerForm.get('price')?.hasError('min')">Price must be positive</mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Stock</mat-label>
+                        <input matInput type="number" formControlName="stock">
+                        <mat-error *ngIf="computerForm.get('stock')?.hasError('min')">Stock must be positive</mat-error>
+                    </mat-form-field>
+                </div>
+
+                <!-- Specs -->
+                <h3>Specifications</h3>
+                <div class="form-grid">
+                    <mat-form-field appearance="outline">
+                        <mat-label>CPU</mat-label>
+                        <input matInput formControlName="cpu" placeholder="e.g. Intel i9">
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>GPU</mat-label>
+                        <input matInput formControlName="gpu" placeholder="e.g. RTX 4090">
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>RAM</mat-label>
+                        <input matInput formControlName="ram" placeholder="e.g. 32GB DDR5">
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Storage</mat-label>
+                        <input matInput formControlName="storage" placeholder="e.g. 2TB SSD">
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>OS</mat-label>
+                        <input matInput formControlName="os" placeholder="e.g. Windows 11">
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Weight</mat-label>
+                        <input matInput formControlName="weight" placeholder="e.g. 2.5 kg">
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Dimensions</mat-label>
+                        <input matInput formControlName="dimensions" placeholder="e.g. 35 x 25 x 2 cm">
+                    </mat-form-field>
+                </div>
+
+                <div class="actions">
+                    <button mat-flat-button color="primary" type="submit" [disabled]="computerForm.invalid">Create
+                        Computer</button>
+                </div>
+            </form>
+        </mat-card-content>
+    </mat-card>
+</div>

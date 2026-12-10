@@ -1,0 +1,98 @@
+<div class="home-container">
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <span class="badge-new">New Collection 2025</span>
+                    <h1>Power Your<br />Productivity</h1>
+                    <p class="hero-desc">
+                        Discover high-performance computers built for professionals, gamers, and creators.
+                        Custom configurations available.
+                    </p>
+                    <div class="hero-actions">
+                        <button mat-flat-button class="cta-btn" (click)="onNavigate('catalog')">
+                            Browse Catalog
+                            <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+                        </button>
+                        <button mat-stroked-button class="secondary-btn" (click)="onNavigate('about-us')">
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-image-wrapper">
+                    <div class="image-container">
+                        <img src="https://images.unsplash.com/photo-1639810616571-3702ed82d625?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb21wdXRlciUyMHdvcmtzdGF0aW9uJTIwc2V0dXB8ZW58MXx8fHwxNzYzOTE4MTM2fDA&ixlib=rb-4.1.0&q=80&w=1080"
+                            alt="Gaming Setup">
+                    </div>
+                    <div class="price-tag">
+                        <div class="icon-box">
+                            <mat-icon>memory</mat-icon>
+                        </div>
+                        <div>
+                            <p class="label">Starting from</p>
+                            <p class="price">€999</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="features-section">
+        <div class="container">
+            <div class="features-grid">
+                @for (feature of features; track feature.title) {
+                <mat-card class="feature-card">
+                    <mat-card-content>
+                        <div class="feature-icon">
+                            <mat-icon>{{feature.icon}}</mat-icon>
+                        </div>
+                        <h3>{{feature.title}}</h3>
+                        <p>{{feature.description}}</p>
+                    </mat-card-content>
+                </mat-card>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- New Arrivals Section -->
+    <div class="products-section">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2>Featured Products</h2>
+                    <p>Top picks for this season</p>
+                </div>
+                <button mat-stroked-button (click)="onNavigate('catalog')">
+                    View All
+                    <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+                </button>
+            </div>
+
+            <div class="products-grid">
+                @if(featuredComputers$ | async; as featuredProducts) {
+                    @for (product of featuredProducts; track product._id) {
+                        <app-computer [computer]="product"></app-computer>
+                    }
+                } @else {
+                    <p>Loading products...</p>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="cta-section">
+        <div class="container">
+            <h2>Ready to upgrade?</h2>
+            <p>Join thousands of satisfied customers who trust us for their computing needs</p>
+            <button mat-flat-button class="white-btn" (click)="onNavigate('catalog')">
+                Shop Now
+                <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+            </button>
+        </div>
+    </div>
+</div>

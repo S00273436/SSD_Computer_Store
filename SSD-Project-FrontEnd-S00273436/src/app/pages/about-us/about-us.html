@@ -1,0 +1,176 @@
+<div class="about-container">
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1>About Irish Computer Land</h1>
+                <p>
+                    Building the future, one custom computer at a time. We're dedicated to delivering
+                    high-performance computing solutions tailored to your unique needs.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Story Section -->
+    <div class="section story-section">
+        <div class="container">
+            <div class="grid-2-col">
+                <div class="story-text">
+                    <h2>Our Story</h2>
+                    <div class="text-content">
+                        <p>
+                            Founded in 2015, Irish Computer Land began with a simple vision: to make high-performance
+                            custom computers accessible to everyone. What started as a small workshop has
+                            grown into a trusted name in the industry.
+                        </p>
+                        <p>
+                            Our team of passionate engineers and tech enthusiasts work tirelessly to handpick
+                            the best components, optimize every build, and provide unparalleled customer
+                            support. We believe that everyone deserves a computer that's perfectly suited to
+                            their needs.
+                        </p>
+                        <p>
+                            Today, we serve thousands of satisfied customers worldwide, from professional
+                            gamers and content creators to businesses and educational institutions. Every
+                            computer we build carries our commitment to quality, performance, and reliability.
+                        </p>
+                    </div>
+                </div>
+                <div class="story-image">
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1590650516494-0c8e4a4dd67e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx0ZWFtJTIwb2ZmaWNlJTIwd29ya2luZ3xlbnwxfHx8fDE3NjM5MTgxMzZ8MA&ixlib=rb-4.1.0&q=80&w=1080"
+                            alt="Team working">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Values Section -->
+    <div class="section bg-white">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Values</h2>
+                <p>The principles that guide everything we do</p>
+            </div>
+
+            <div class="grid-4-col">
+                @for (value of values; track value.title) {
+                <mat-card class="value-card">
+                    <mat-card-content>
+                        <div class="icon-box">
+                            <mat-icon>{{value.icon}}</mat-icon>
+                        </div>
+                        <h3>{{value.title}}</h3>
+                        <p>{{value.description}}</p>
+                    </mat-card-content>
+                </mat-card>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Team Section -->
+    <div class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Meet the Team</h2>
+                <p>The experts behind your perfect computer</p>
+            </div>
+
+            <div class="grid-4-col">
+                @for (member of teamMembers; track member.name) {
+                <mat-card class="team-card">
+                    <div class="image-wrapper">
+                        <img [src]="member.image" [alt]="member.name">
+                    </div>
+                    <mat-card-content>
+                        <h3>{{member.name}}</h3>
+                        <p class="role">{{member.role}}</p>
+                        <p class="bio">{{member.bio}}</p>
+                    </mat-card-content>
+                </mat-card>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="stats-section">
+        <div class="container">
+            <div class="grid-4-col">
+                <div class="stat-item">
+                    <div class="number">10,000+</div>
+                    <p>Computers Built</p>
+                </div>
+                <div class="stat-item">
+                    <div class="number">98%</div>
+                    <p>Customer Satisfaction</p>
+                </div>
+                <div class="stat-item">
+                    <div class="number">50+</div>
+                    <p>Countries Served</p>
+                </div>
+                <div class="stat-item">
+                    <div class="number">24/7</div>
+                    <p>Expert Support</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Get In Touch</h2>
+                <p>Have questions? We'd love to hear from you</p>
+            </div>
+
+            <div class="grid-3-col contact-grid">
+                <mat-card class="contact-card">
+                    <mat-card-content>
+                        <div class="icon-box">
+                            <mat-icon>email</mat-icon>
+                        </div>
+                        <h3>Email Us</h3>
+                        <p class="sub-text">We'll respond within 24 hours</p>
+                        <a href="mailto:support@techstore.com">support@techstore.com</a>
+                    </mat-card-content>
+                </mat-card>
+
+                <mat-card class="contact-card">
+                    <mat-card-content>
+                        <div class="icon-box">
+                            <mat-icon>phone</mat-icon>
+                        </div>
+                        <h3>Call Us</h3>
+                        <p class="sub-text">Mon-Fri from 8am to 6pm</p>
+                        <a href="tel:+1234567890">+1 (234) 567-890</a>
+                    </mat-card-content>
+                </mat-card>
+
+                <mat-card class="contact-card">
+                    <mat-card-content>
+                        <div class="icon-box">
+                            <mat-icon>location_on</mat-icon>
+                        </div>
+                        <h3>Visit Us</h3>
+                        <p class="sub-text">Come see our showroom</p>
+                        <p class="address">
+                            123 Tech Street<br />
+                            San Francisco, CA 94105
+                        </p>
+                    </mat-card-content>
+                </mat-card>
+            </div>
+
+            <div class="cta-wrapper">
+                <button mat-flat-button color="primary" class="large-btn" (click)="onNavigate('catalog')">
+                    Browse Our Catalog
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

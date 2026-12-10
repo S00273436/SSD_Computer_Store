@@ -1,0 +1,200 @@
+<div class="admin-container">
+	<div class="container">
+		<div class="page-header">
+			<h1>Admin panel</h1>
+			<p>Manage your users</p>
+		</div>
+
+		<div class="stats-grid">
+			<div class="stat-card users">
+				<div class="stat-icon">
+					<mat-icon>group</mat-icon>
+				</div>
+				<div class="stat-content">
+					<span class="label">Total Users</span>
+					<span class="value">{{ (totalUsers$ | async) ?? 0 }}</span>
+				</div>
+			</div>
+
+			<div class="stat-card admins">
+				<div class="stat-icon">
+					<mat-icon>admin_panel_settings</mat-icon>
+				</div>
+				<div class="stat-content">
+					<span class="label">Admins</span>
+					<span class="value">{{ (adminsCount$ | async) ?? 0 }}</span>
+				</div>
+			</div>
+
+			<div class="stat-card active">
+				<div class="stat-icon">
+					<mat-icon>verified_user</mat-icon>
+				</div>
+				<div class="stat-content">
+					<span class="label">Active Users</span>
+					<span class="value">{{ (activeCount$ | async) ?? 0 }}</span>
+				</div>
+			</div>
+
+			<div class="stat-card suspended">
+				<div class="stat-icon">
+					<mat-icon>block</mat-icon>
+				</div>
+				<div class="stat-content">
+					<span class="label">Suspended Users</span>
+					<span class="value">{{ (suspendedCount$ | async) ?? 0 }}</span>
+				</div>
+			</div>
+		</div>
+
+		<div class="management-card">
+			<div class="management-header">
+				<h3>User Management</h3>
+				<div class="header-actions">
+					<button mat-stroked-button type="button" class="export-btn" disabled>
+						<mat-icon>download</mat-icon>
+						Export
+					</button>
+					<button mat-raised-button color="primary" (click)="toggleAddUserForm()">
+						<mat-icon>add</mat-icon>
+						{{ showAddUserForm ? 'Cancel' : 'Add User' }}
+					</button>
+				</div>
+			</div>
+
+			@if (showAddUserForm) {
+			<div class="add-user-card">
+				<form [formGroup]="addUserForm" (ngSubmit)="addUser()" class="add-user-form">
+					<mat-form-field appearance="outline">
+						<mat-label>Email</mat-label>
+						<input matInput type="email" formControlName="email" placeholder="user@example.com" />
+						@if (addUserForm.controls.email.touched && addUserForm.controls.email.invalid) {
+						<mat-error>Enter a valid email address.</mat-error>
+						}
+					</mat-form-field>
+
+					<mat-form-field appearance="outline">
+						<mat-label>Password</mat-label>
+						<input matInput type="password" formControlName="password" placeholder="Minimum 6 characters" />
+						@if (addUserForm.controls.password.touched && addUserForm.controls.password.invalid) {
+						<mat-error>Password must be at least 6 characters.</mat-error>
+						}
+					</mat-form-field>
+
+					<button mat-flat-button color="primary" type="submit" [disabled]="addUserForm.invalid">
+						Create User
+					</button>
+				</form>
+			</div>
+			}
+
+			<div class="table-wrapper">
+				@if (users$ | async; as users) {
+				@if (users.length > 0) {
+				<table class="users-table">
+					<thead>
+						<tr>
+							<th>Name</th>
+							<th>Email</th>
+							<th>Role</th>
+							<th>Suspended</th>
+							<th>Last Login</th>
+							<th class="actions-cell">Actions</th>
+						</tr>
+					</thead>
+					<tbody>
+						@for (user of users; track trackByUser($index, user)) {
+						<tr>
+							<td>
+								@if (isEditing(user)) {
+								<input class="inline-input" type="text" [formControl]="editUserForm.controls.name" />
+								} @else {
+								<div class="name-cell">
+									<span class="avatar-pill">{{ getUserInitial(user) }}</span>
+									<span>{{ user.name }}</span>
+								</div>
+								}
+							</td>
+							<td>
+								@if (isEditing(user)) {
+								<input class="inline-input" type="email" [formControl]="editUserForm.controls.email" />
+								} @else {
+								{{ user.email }}
+								}
+							</td>
+							<td>
+								@if (isEditing(user)) {
+								<input class="inline-input" type="text" [formControl]="editUserForm.controls.role" />
+								} @else {
+								<span class="pill role-pill">{{ user.role || 'user' }}</span>
+								}
+							</td>
+							<td>
+								@if (isEditing(user)) {
+								<input class="inline-input" type="text"
+									[value]="editUserForm.controls.suspended.value ? 'Yes' : 'No'" readonly />
+								} @else {
+								<span class="pill status-badge" [class.suspended]="isSuspended(user)">
+									{{ isSuspended(user) ? 'Yes' : 'No' }}
+								</span>
+								}
+							</td>
+							<td>{{ formatLastLogin(user) }}</td>
+							<td class="actions-cell">
+								@if (isEditing(user)) {
+								<button mat-flat-button color="primary" (click)="saveEdit(user)">Save</button>
+								<button mat-button (click)="cancelEdit()">Cancel</button>
+								} @else {
+								<button mat-icon-button [matMenuTriggerFor]="actionMenu" (click)="setSelectedUser(user)">
+									<mat-icon>more_vert</mat-icon>
+								</button>
+								}
+							</td>
+						</tr>
+						}
+					</tbody>
+				</table>
+				} @else {
+				<div class="empty-state">
+					<p>No users found.</p>
+				</div>
+				}
+				} @else {
+				<div class="empty-state">
+					<p>Loading users...</p>
+				</div>
+				}
+			</div>
+		</div>
+	</div>
+</div>
+
+<mat-menu #actionMenu="matMenu">
+	<button mat-menu-item (click)="selectedUser && startEdit(selectedUser)">
+		<mat-icon>edit</mat-icon>
+		<span>Update user</span>
+	</button>
+	<button mat-menu-item (click)="selectedUser && removeUser(selectedUser)">
+		<mat-icon>delete</mat-icon>
+		<span>Remove</span>
+	</button>
+	<button mat-menu-item [matMenuTriggerFor]="changeRoleMenu" [disabled]="changingRole">
+		<mat-icon>admin_panel_settings</mat-icon>
+		<span>Change role</span>
+	</button>
+	<button mat-menu-item (click)="suspendNotImplemented()">
+		<mat-icon>block</mat-icon>
+		<span>{{ getSuspendLabel(selectedUser) }}</span>
+	</button>
+</mat-menu>
+
+<mat-menu #changeRoleMenu="matMenu">
+	<button mat-menu-item (click)="changeRole('admin')" [disabled]="changingRole">
+		<mat-icon>verified_user</mat-icon>
+		<span>Set as Admin</span>
+	</button>
+	<button mat-menu-item (click)="changeRole('user')" [disabled]="changingRole">
+		<mat-icon>person</mat-icon>
+		<span>Set as User</span>
+	</button>
+</mat-menu>

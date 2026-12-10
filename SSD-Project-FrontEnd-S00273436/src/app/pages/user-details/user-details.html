@@ -1,0 +1,61 @@
+<div class="profile-container">
+    <div class="container">
+        @if (user$ | async; as user) {
+        <mat-card class="profile-card">
+            <div class="profile-header">
+                <div class="avatar-placeholder">
+                    {{ user.name.charAt(0).toUpperCase() || 'U' }}
+                </div>
+                <h1>{{ user.name }}</h1>
+                <p class="role-badge">{{ user.role || 'User' }}</p>
+            </div>
+            
+            <mat-divider></mat-divider>
+            
+            <mat-card-content>
+                <div class="info-item">
+                    <div class="icon-box">
+                        <mat-icon>email</mat-icon>
+                    </div>
+                    <div class="info-content">
+                        <span class="label">Email Address</span>
+                        <span class="value">{{ user.email }}</span>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="icon-box">
+                        <mat-icon>badge</mat-icon>
+                    </div>
+                    <div class="info-content">
+                        <span class="label">Account Role</span>
+                        <span class="value">{{ user.role || 'User' }}</span>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="icon-box">
+                        <mat-icon>verified_user</mat-icon>
+                    </div>
+                    <div class="info-content">
+                        <span class="label">Account Status</span>
+                        <span class="value">Active</span>
+                    </div>
+                </div>
+            </mat-card-content>
+
+            <mat-card-actions>
+                <button mat-flat-button color="warn" (click)="logout()">
+                    <mat-icon>logout</mat-icon>
+                    Sign Out
+                </button>
+            </mat-card-actions>
+        </mat-card>
+        } @else {
+            <div class="empty-state">
+                <p>No user information available.</p>
+                <button mat-button color="primary" (click)="logout()">Go to Login</button>
+            </div>
+        }
+    </div>
+</div>

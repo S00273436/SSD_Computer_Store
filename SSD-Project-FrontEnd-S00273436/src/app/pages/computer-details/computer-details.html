@@ -1,0 +1,100 @@
+<div class="details-container">
+    @if (computer$ | async; as computer) {
+    <div class="container">
+        <!-- Back Button -->
+        <button mat-button (click)="goBack()" class="back-btn">
+            <mat-icon>arrow_back</mat-icon> Back to Catalog
+        </button>
+
+        <div class="product-grid">
+            <!-- Left Column: Image -->
+            <div class="image-section">
+                <mat-card class="image-card">
+                    <img [src]="computer.imageUrl[0]" [alt]="computer.name">
+                </mat-card>
+            </div>
+
+            <!-- Right Column: Details -->
+            <div class="info-section">
+                <div class="header">
+                    <mat-chip-set>
+                        <mat-chip color="primary" highlighted>{{computer.category}}</mat-chip>
+                        @if(computer.stock > 0) {
+                        <mat-chip class="stock-chip">In Stock ({{computer.stock}})</mat-chip>
+                        } @else {
+                        <mat-chip color="warn" highlighted>Out of Stock</mat-chip>
+                        }
+                    </mat-chip-set>
+                    <h1>{{computer.name}}</h1>
+                    <p class="price">€{{computer.price | number}}</p>
+                </div>
+
+                <p class="description">{{computer.description}}</p>
+
+                <div class="actions">
+                    <button mat-flat-button color="primary" class="add-btn" (click)="addToCart(computer)"
+                        [disabled]="computer.stock === 0">
+                        <mat-icon>shopping_cart</mat-icon>
+                        Add to Cart
+                    </button>
+
+                    <!-- Admin Actions -->
+                    @if (isAdmin$ | async) { 
+                        <div class="admin-controls">
+                            <button mat-stroked-button color="accent" (click)="updateComputer(computer._id)">
+                                <mat-icon>edit</mat-icon> Update
+                            </button>
+                            <button mat-stroked-button color="warn" (click)="deleteComputer(computer._id)">
+                                <mat-icon>delete</mat-icon> Delete
+                            </button>
+                        </div>
+                    }
+                    
+                </div>
+
+                <mat-divider></mat-divider>
+
+                <!-- Specifications Grid -->
+                <div class="specs-container">
+                    <h3>Technical Specifications</h3>
+                    <div class="specs-grid">
+                        <div class="spec-item">
+                            <span class="label">CPU</span>
+                            <span class="value">{{computer.cpu}}</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="label">GPU</span>
+                            <span class="value">{{computer.gpu}}</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="label">RAM</span>
+                            <span class="value">{{computer.ram}}</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="label">Storage</span>
+                            <span class="value">{{computer.storage}}</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="label">OS</span>
+                            <span class="value">{{computer.os}}</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="label">Dimensions</span>
+                            <span class="value">{{computer.dimensions}}</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="label">Weight</span>
+                            <span class="value">{{computer.weight}}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    } @else {
+    <div class="loading-container">
+        <mat-spinner diameter="50"></mat-spinner>
+        <p>Loading details...</p>
+    </div>
+    }
+</div>

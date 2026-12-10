@@ -1,0 +1,47 @@
+### Create a new user
+POST http://localhost:3000/api/users
+Content-Type: application/json
+
+{
+    "email": "ivan.marchenko@atu.ie",
+    "password": "ivan.marchenko@atu.ie",
+    "name": "Ivan Marchenko"
+}
+
+###
+# @name login
+POST http://localhost:3000/api/auth HTTP/3.0
+content-type: application/json
+
+{ 
+    "email": "ivan.marchenko@atu.ie",
+    "password": "ivan.marchenko@atu.ie"
+}
+###
+@accessToken = {{login.response.body.accessToken}}
+
+DELETE http://localhost:3000/api/users/6940a1eca0c28e5bf2c7f687 HTTP/1.1
+content-type: application/json
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### Create a new user with admin role
+POST http://localhost:3000/api/users
+Content-Type: application/json
+
+{
+    "email": "admin-ivan.marchenko@atu.ie",
+    "password": "admin-ivan.marchenko@atu.ie",
+    "name": "Ivan Marchenko(Admin)",
+    "role": "admin"
+}
+
+
+###
+# @name login as admin
+POST http://localhost:3000/api/auth HTTP/3.0
+content-type: application/json
+
+{ 
+    "email": "admin-ivan.marchenko@atu.ie",
+    "password": "admin-ivan.marchenko@atu.ie"
+}

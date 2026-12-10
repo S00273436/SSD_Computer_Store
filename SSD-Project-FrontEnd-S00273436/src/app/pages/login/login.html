@@ -1,0 +1,54 @@
+<div class="login-container">
+    <div class="content-wrapper">
+        <!-- Logo -->
+        <div class="logo-section">
+            <div class="logo-icon">
+                <span>PC</span>
+            </div>
+            <span class="logo-text">Irish Computer Land</span>
+        </div>
+
+        <mat-card class="login-card">
+            <mat-card-header>
+                <mat-card-title>Welcome back</mat-card-title>
+                <mat-card-subtitle>Sign in to your account to continue shopping</mat-card-subtitle>
+            </mat-card-header>
+
+            <mat-card-content>
+                <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+                    <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>Email</mat-label>
+                        <mat-icon matPrefix>mail</mat-icon>
+                        <input matInput formControlName="email" type="email" placeholder="you@example.com">
+                        <mat-error *ngIf="loginForm.get('email')?.hasError('required')">Email is required</mat-error>
+                        <mat-error *ngIf="loginForm.get('email')?.hasError('email')">Please enter a valid
+                            email</mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>Password</mat-label>
+                        <mat-icon matPrefix>lock</mat-icon>
+                        <input matInput formControlName="password" type="password" placeholder="••••••••">
+                        <mat-error *ngIf="loginForm.get('password')?.hasError('required')">Password is
+                            required</mat-error>
+                    </mat-form-field>
+
+                    <div class="forgot-password">
+                        <button mat-button color="primary" type="button">Forgot password?</button>
+                    </div>
+
+                    <button mat-flat-button color="primary" class="submit-btn" type="submit"
+                        [disabled]="loginForm.invalid">
+                        Sign In
+                        <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+                    </button>
+                </form>
+            </mat-card-content>
+
+            <mat-card-footer>
+                <p>Don't have an account? <button mat-button color="primary" (click)="onNavigateToRegister()">Create
+                        account</button></p>
+            </mat-card-footer>
+        </mat-card>
+    </div>
+</div>

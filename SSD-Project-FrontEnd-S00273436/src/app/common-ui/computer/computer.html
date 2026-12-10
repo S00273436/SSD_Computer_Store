@@ -1,0 +1,23 @@
+<mat-card class="product-card">
+    <div class="image-wrapper">
+        <img [src]="computer?.imageUrl?.[0]" [alt]="computer?.name">
+    </div>
+    <mat-card-content>
+        <h3>{{computer?.name}}</h3>
+        <div class="specs">
+            <div class="spec-item">
+                <mat-icon>memory</mat-icon>
+                <!-- Updated: processor -> cpu -->
+                <span>{{computer?.cpu}}</span>
+            </div>
+            <div class="spec-item">
+                <mat-icon>monitor</mat-icon>
+                <span>{{computer?.ram}} • {{computer?.storage}}</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <span class="price">€{{computer?.price | number}}</span>
+            <button mat-flat-button color="primary" (click)="onNavigate('/computer-details/' + computer?._id)">View Details</button>
+        </div>
+    </mat-card-content>
+</mat-card>

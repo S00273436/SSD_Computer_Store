@@ -1,0 +1,143 @@
+### Get all computers
+GET http://localhost:3000/api/computers
+Content-Type: application/json
+
+### Get computer by ID
+GET http://localhost:3000/api/computers/68f177ab985b7e00caea8e1b
+Content-Type: application/json
+
+### Create a standard desktop PC
+POST http://localhost:3000/api/computers
+Content-Type: application/json
+
+{
+    "name": "Office Desktop PC",
+    "description": "Reliable desktop for home and office use",
+    "category": "Desktop",
+    "price": 799.99,
+    "stock": 30,
+    "imageUrl": ["https://example.com/office-pc-1.jpg", "https://example.com/office-pc-2.jpg"],
+    "rating": 4.5,
+    "cpu": "Intel Core i5-12400",
+    "gpu": "Intel UHD Graphics 730",
+    "ram": "16GB DDR4",
+    "storage": "512GB SSD + 1TB HDD",
+    "os": "Windows 11 Home",
+    "weight": "8 kg",
+    "dimensions": "35 x 18 x 40 cm"
+}
+
+### Create a gaming PC
+POST http://localhost:3000/api/computers
+Content-Type: application/json
+
+{
+    "name": "Ultimate Gaming PC",
+    "description": "High-performance gaming desktop",
+    "category": "Desktop",
+    "price": 2499.99,
+    "stock": 15,
+    "imageUrl": ["https://example.com/gaming-pc-1.jpg", "https://example.com/gaming-pc-2.jpg"],
+    "rating": 4.9,
+    "cpu": "Intel Core i9-13900K",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "ram": "64GB DDR5",
+    "storage": "2TB NVMe SSD + 4TB HDD",
+    "os": "Windows 11 Pro",
+    "weight": "15 kg",
+    "dimensions": "45 x 21 x 48 cm"
+}
+
+### Get a non-existent computer (for testing error handling)
+GET http://localhost:3000/api/computers/999
+Content-Type: application/json
+
+### Create a computer with missing required fields
+POST http://localhost:3000/api/computers
+Content-Type: application/json
+
+{
+    "name": "Incomplete Computer",
+    "price": 799.99
+}
+
+### Delete a computer
+DELETE http://localhost:3000/api/computers/68f177d078501f7fad1d86ab
+Content-Type: application/json
+
+### Delete a non-existent computer (for testing error handling)
+DELETE http://localhost:3000/api/computers/6552f27d7076054ef476169
+Content-Type: application/json
+
+### Create a budget desktop PC
+POST http://localhost:3000/api/computers
+Content-Type: application/json
+
+{
+    "name": "Budget Home PC",
+    "description": "Affordable desktop for everyday computing",
+    "category": "Desktop",
+    "price": 499.99,
+    "stock": 45,
+    "imageUrl": ["https://example.com/budget-pc-1.jpg"],
+    "rating": 4.2,
+    "cpu": "AMD Ryzen 3 4300G",
+    "gpu": "AMD Radeon Graphics",
+    "ram": "8GB DDR4",
+    "storage": "256GB SSD",
+    "os": "Windows 11 Home",
+    "weight": "7 kg",
+    "dimensions": "30 x 17 x 35 cm"
+}
+
+### Create a workstation PC
+POST http://localhost:3000/api/computers
+Content-Type: application/json
+
+{
+    "name": "Professional Workstation",
+    "description": "High-end workstation for professional content creators",
+    "category": "Desktop",
+    "price": 3299.99,
+    "stock": 10,
+    "imageUrl": ["https://example.com/workstation-1.jpg", "https://example.com/workstation-2.jpg"],
+    "rating": 4.7,
+    "cpu": "AMD Ryzen Threadripper 5975WX",
+    "gpu": "NVIDIA RTX A5000",
+    "ram": "128GB DDR5 ECC",
+    "storage": "4TB NVMe SSD + 8TB HDD RAID",
+    "os": "Windows 11 Pro for Workstations",
+    "weight": "18 kg",
+    "dimensions": "48 x 22 x 50 cm"
+}
+
+### Create a small form factor desktop PC
+POST http://localhost:3000/api/computers
+Content-Type: application/json
+
+{
+    "name": "Compact Mini PC",
+    "description": "Space-saving desktop for limited spaces",
+    "category": "Desktop",
+    "price": 699.99,
+    "stock": 25,
+    "imageUrl": ["https://example.com/mini-pc-1.jpg"],
+    "rating": 4.4,
+    "cpu": "Intel Core i5-12500T",
+    "gpu": "Intel Iris Xe Graphics",
+    "ram": "16GB DDR4",
+    "storage": "512GB NVMe SSD",
+    "os": "Windows 11 Home",
+    "weight": "2.5 kg",
+    "dimensions": "20 x 20 x 8 cm"
+}
+
+
+### Update a computer's stock and price
+PUT http://localhost:3000/api/computers/68f2480b2beac3612e371062
+Content-Type: application/json
+
+{
+    "price": 749.99,
+    "stock": 25
+}

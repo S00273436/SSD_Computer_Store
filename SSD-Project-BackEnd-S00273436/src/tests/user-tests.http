@@ -1,0 +1,64 @@
+### Get all users
+GET http://localhost:3000/api/users
+Content-Type: application/json
+
+### Get user by ID
+GET http://localhost:3000/api/users/68f16f27d7076054ef476163
+Content-Type: application/json
+
+### Create a new user
+POST http://localhost:3000/api/users
+Content-Type: application/json
+
+{
+    "email": "testuser3@example.com",
+    "password": "securepassword3",
+    "name": "Test User3"
+}
+
+### Get a non-existent user (for testing error handling)
+GET http://localhost:3000/api/users/999
+Content-Type: application/json
+
+### Create a user with missing required fields
+POST http://localhost:3000/api/users
+Content-Type: application/json
+
+{
+    "email": "incomplete@example.com"
+}
+
+### Create a user with invalid email format
+POST http://localhost:3000/api/users
+Content-Type: application/json
+
+{
+    "email": "not-an-email",
+    "password": "password123",
+    "name": "Invalid Email User"
+}
+
+### Create a user with short password (for validation testing)
+POST http://localhost:3000/api/users
+Content-Type: application/json
+
+{
+    "email": "valid@example.com",
+    "password": "short",
+    "name": "Short Password User"
+}
+
+
+### Update User Information
+PUT http://localhost:3000/api/users/68f16f27d7076054ef476163
+Content-Type: application/json
+
+{
+    "name": "Updated Test User",
+    "password": "newsecurepassword",
+    "email": "updatedemail"
+}
+
+### Delete a user
+DELETE http://localhost:3000/api/users/68f16ef69895ca0d5b938c04
+Content-Type: application/json
